@@ -1,0 +1,16 @@
+<?xml version="1.0"?>
+<!--
+/**
+ * Copyright © Scriptlodge. All rights reserved.
+ * See LICENSE.txt for license details.
+ */
+-->
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Email:etc/email_templates.xsd">
+    <template id="promail_email_notification_email_template_promail_trackingcode"
+              label="Promail Shipment Tracking"
+              file="tracking.html"
+              type="html"
+              module="Scriptlodge_Promail"
+              area="frontend"/>
+</config>

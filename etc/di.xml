@@ -1,0 +1,22 @@
+<?xml version="1.0"?>
+<!--
+/**
+ * Copyright © Scriptlodge. All rights reserved.
+ * See LICENSE.txt for license details.
+ */
+-->
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="urn:magento:framework:ObjectManager/etc/config.xsd">
+    <preference for="Scriptlodge\Promail\Api\PromailTrackingRepositoryInterface"
+                type="Scriptlodge\Promail\Model\PromailTrackingRepository"/>
+    <preference for="Scriptlodge\Promail\Api\Data\PromailTrackingInterface"
+                type="Scriptlodge\Promail\Model\PromailTracking"/>
+    <preference for="Scriptlodge\Promail\Api\Data\PromailTrackingResultsInterface"
+                type="Scriptlodge\Promail\Model\PromailTrackingSearchResults"/>
+    <preference for="Scriptlodge\Promail\Api\PromailProductRepositoryInterface"
+                type="Scriptlodge\Promail\Model\PromailProductRepository"/>
+    <preference for="Scriptlodge\Promail\Api\Data\PromailProductInterface"
+                type="Scriptlodge\Promail\Model\PromailProduct"/>
+    <preference for="Scriptlodge\Promail\Api\Data\PromailProductResultsInterface"
+                type="Scriptlodge\Promail\Model\PromailProductSearchResults"/>
+</config>

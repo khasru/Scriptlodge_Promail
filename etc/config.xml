@@ -1,0 +1,25 @@
+<?xml version="1.0"?>
+<!--
+/**
+ * Copyright © Scriptlodge. All rights reserved.
+ * See LICENSE.txt for license details.
+ */
+-->
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Store:etc/config.xsd">
+    <default>
+        <promail>
+            <general>
+                <enabled>0</enabled>
+            </general>
+            <sync>
+                <cron_store_ids></cron_store_ids>
+            </sync>
+            <email_notification>
+                <email_template_promail_trackingcode>
+                    promail_email_notification_email_template_promail_trackingcode
+                </email_template_promail_trackingcode>
+            </email_notification>
+        </promail>
+    </default>
+</config>

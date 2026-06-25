@@ -1,0 +1,14 @@
+<?xml version="1.0"?>
+<!--
+/**
+ * Copyright © Scriptlodge. All rights reserved.
+ * See LICENSE.txt for license details.
+ */
+-->
+<ruleset name="Scriptlodge_Promail">
+    <description>Magento Marketplace code sniffer rules for Scriptlodge Promail.</description>
+    <file>.</file>
+    <exclude-pattern>/.history/</exclude-pattern>
+    <exclude-pattern>/.lh/</exclude-pattern>
+    <rule ref="Magento2"/>
+</ruleset>

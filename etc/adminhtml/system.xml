@@ -1,0 +1,125 @@
+<?xml version="1.0"?>
+<!--
+/**
+ * Copyright © Scriptlodge. All rights reserved.
+ * See LICENSE.txt for license details.
+ */
+-->
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Config:etc/system_file.xsd">
+    <system>
+        <tab id="scriptlodge" translate="label" sortOrder="350">
+            <label>Scriptlodge</label>
+        </tab>
+        <section id="promail" type="text" sortOrder="1010" showInDefault="1" showInWebsite="1" showInStore="1">
+            <label>Promail Tracking</label>
+            <tab>scriptlodge</tab>
+            <resource>Scriptlodge_Promail::config_promail</resource>
+            <group id="general"
+                   showInDefault="1"
+                   showInStore="1"
+                   showInWebsite="1"
+                   sortOrder="20"
+                   translate="label">
+                <label><![CDATA[General]]></label>
+                <field id="enabled"
+                       translate="label"
+                       type="select"
+                       sortOrder="0"
+                       showInDefault="1"
+                       showInWebsite="1"
+                       showInStore="1">
+                    <label>Enabled</label>
+                    <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+                </field>
+                <field id="api_key"
+                       showInDefault="1"
+                       showInStore="1"
+                       showInWebsite="1"
+                       sortOrder="1"
+                       translate="label comment"
+                       type="obscure">
+                    <label>API Key</label>
+                    <comment><![CDATA[
+                        Stored encrypted. Re-save after upgrading from releases that stored the key in plain text.
+                    ]]></comment>
+                    <backend_model>Magento\Config\Model\Config\Backend\Encrypted</backend_model>
+                </field>
+                <field id="privat_key"
+                       showInDefault="1"
+                       showInStore="1"
+                       showInWebsite="1"
+                       sortOrder="2"
+                       translate="label comment"
+                       type="obscure">
+                    <label>Private Key</label>
+                    <comment><![CDATA[
+                        Stored encrypted. Re-save after upgrading from releases that stored the key in plain text.
+                    ]]></comment>
+                    <backend_model>Magento\Config\Model\Config\Backend\Encrypted</backend_model>
+                </field>
+                <field id="email"
+                       showInDefault="1"
+                       showInStore="1"
+                       showInWebsite="1"
+                       sortOrder="3"
+                       translate="label"
+                       type="text">
+                    <label>Email</label>
+                    <validate>validate-email</validate>
+                </field>
+            </group>
+            <group id="sync"
+                   translate="label"
+                   showInDefault="1"
+                   showInWebsite="1"
+                   showInStore="1"
+                   sortOrder="30">
+                <label>Synchronization</label>
+                <field id="cron_store_ids"
+                       translate="label comment"
+                       type="multiselect"
+                       sortOrder="10"
+                       showInDefault="1"
+                       showInWebsite="1"
+                       showInStore="1">
+                    <label>Restrict to Store Views</label>
+                    <comment>
+                        <![CDATA[Select store views for order and product sync. Leave empty to sync from all stores.]]>
+                    </comment>
+                    <source_model>Scriptlodge\Promail\Model\Config\Source\StoreView</source_model>
+                    <can_be_empty>1</can_be_empty>
+                </field>
+            </group>
+            <group id="email_notification"
+                   translate="label"
+                   type="text"
+                   sortOrder="40"
+                   showInDefault="1"
+                   showInWebsite="1"
+                   showInStore="1">
+                <label><![CDATA[Email configuration]]></label>
+                <field id="email_template_promail_trackingcode"
+                       translate="label"
+                       type="select"
+                       sortOrder="10"
+                       showInDefault="1"
+                       showInWebsite="1"
+                       showInStore="1">
+                    <label>Email Template For Promail Tracking Code</label>
+                    <source_model>Magento\Config\Model\Config\Source\Email\Template</source_model>
+                </field>
+                <field id="email_template_promail_trackingcode_copy_to"
+                       translate="label"
+                       type="text"
+                       sortOrder="20"
+                       showInDefault="1"
+                       showInWebsite="1"
+                       showInStore="1">
+                    <label>Send Tracking Email Copy To</label>
+                    <comment>Comma-separated email addresses.</comment>
+                </field>
+            </group>
+        </section>
+    </system>
+</config>

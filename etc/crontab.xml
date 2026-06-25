@@ -1,0 +1,27 @@
+<?xml version="1.0"?>
+<!--
+/**
+ * Copyright © Scriptlodge. All rights reserved.
+ * See LICENSE.txt for license details.
+ */
+-->
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Cron:etc/crontab.xsd">
+    <group id="default">
+        <job name="scriptlodge_promail_order_tracking_sync"
+             instance="Scriptlodge\Promail\Cron\SyncOrders"
+             method="execute">
+            <schedule>*/10 * * * *</schedule>
+        </job>
+        <job name="scriptlodge_promail_order_tracking_email_send"
+             instance="Scriptlodge\Promail\Cron\SendTrackingEmail"
+             method="execute">
+            <schedule>*/30 * * * *</schedule>
+        </job>
+        <job name="scriptlodge_promail_product_sync"
+             instance="Scriptlodge\Promail\Cron\SyncProducts"
+             method="execute">
+            <schedule>*/50 * * * *</schedule>
+        </job>
+    </group>
+</config>

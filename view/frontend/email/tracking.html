@@ -1,0 +1,56 @@
+<!--@subject {{trans " Tracking Code for your order at %store_name" store_name=$store.getFrontendName()}} @-->
+
+<!--@vars {
+"var tracking_data.customer_name|escape":"Customer Name",
+"var store.getFrontendName()":"Store Name",
+"var tracking_data.order_id":"Order ID",
+"var tracking_data.tracking":"Tracking Number",
+"var tracking_data.tracking|escape":"Tracking Number (escaped)",
+"var tracking_data.status":"Tracking status",
+"var formattedBillingAddress|raw":"Formatted Billing Address",
+"var formattedShippingAddress|raw":"Formatted Shipping Address",
+"store url=\"\"":"Store URL"
+} @-->
+
+
+{{template config_path="design/email/header_template"}}
+
+<table cellspacing="0" cellpadding="0" class="message-container">
+    <tr>
+        <td class="amcard-message-body">
+            <p class="amcard-title" style="text-align: left;padding: 10px;">
+                {{trans "Good day"}} {{var tracking_data.customer_name|escape}},
+            </p>
+            <br>
+            <p style="padding: 10px;">
+                {{trans "Below you will find the tracking code for the shipment"}}
+            </p>
+            <p class="amcard-code-container"
+               style="background-color: #eee;padding: 10px;width: 100%;text-align: left;margin: 0px;">
+
+                <span class="amcard-code1" style="font-weight: 600;font-size: 14px; border:0px; margin-left: 0px;padding-left: 0px;display: inline-block;">{{trans "Tracking link for your order"}}: </span><a href="https://service.post.ch/EasyTrack/submitParcelData.do?formattedParcelCodes={{var tracking_data.tracking|escape}}">{{var tracking_data.tracking|escape}}</a>
+                <br><br>
+                <span class="amcard-code1" style="font-weight: 600;font-size: 14px; border:0px;margin-top: 0px;padding:0px;display: inline-block;">{{trans "Link"}}: </span> <a href="https://service.post.ch/ekp-web/ui/list">https://service.post.ch/ekp-web/ui/list</a>
+
+            </p>
+        </td>
+    </tr>
+           <tr>
+        <td>
+        <table class="order-details">
+            <tr>
+                <td class="address-details">
+                    <h3>{{trans "Billing Info"}}</h3>
+                    <p>{{var formattedBillingAddress|raw}}</p>
+                </td>
+                <td class="address-details">
+                    <h3>{{trans "Shipping Info"}}</h3>
+                    <p>{{var formattedShippingAddress|raw}}</p>
+                </td>
+            </tr>
+        </table>
+        </td>
+    </tr>
+</table>
+{{template config_path="design/email/footer_template"}}
+

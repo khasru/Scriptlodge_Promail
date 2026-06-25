@@ -1,0 +1,38 @@
+{
+    "promail_order_tracking": {
+        "column": {
+            "entity_id": true,
+            "order_id": true,
+            "tracking": true,
+            "shipping_method": true,
+            "request_data": true,
+            "total_amount": true,
+            "store_id": true,
+            "send_tracking_email": true,
+            "status": true,
+            "created_at": true,
+            "updated_at": true
+        },
+        "constraint": {
+            "PRIMARY": true
+        }
+    },
+    "promail_product": {
+        "column": {
+            "entity_id": true,
+            "product_id": true,
+            "sku": true,
+            "PRODUCT_TYPE": true,
+            "promail_article_id": true,
+            "deal_to_date": true,
+            "deal_from_date": true,
+            "error": true,
+            "need_sync": true,
+            "created_at": true,
+            "updated_at": true
+        },
+        "constraint": {
+            "PRIMARY": true
+        }
+    }
+}
